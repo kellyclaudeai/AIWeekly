@@ -1,0 +1,51 @@
+{
+  "tool_indicators": {
+    "positive": [
+      "tool",
+      "release",
+      "launch",
+      "announce",
+      "github",
+      "demo",
+      "I built",
+      "I created",
+      "I made",
+      "introducing",
+      "released",
+      "launched",
+      "announcing",
+      "show HN",
+      "project",
+      "open source",
+      "repository",
+      "library",
+      "framework",
+      "API",
+      "platform",
+      "generator",
+      "assistant",
+      "chatbot",
+      "bot",
+      "app",
+      "application",
+      "service",
+      "AI",
+      "generate"
+    ],
+    "negative": [
+      "research paper",
+      "discussion",
+      "question",
+      "help",
+      "tutorial",
+      "blog post",
+      "article",
+      "news",
+      "opinion"
+    ]
+  },
+  "url_patterns": {
+    "github": "github\\.com/[\\w-]+/[\\w-]+",
+    "general": "https?://[^\\s)]+"
+  }
+}

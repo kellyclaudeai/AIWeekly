@@ -1,0 +1,36 @@
+# AI Weekly - Docker Testing Environment
+# Story 2.1: Isolated container for reproducible tool testing
+# Base: Playwright Python with Chrome pre-installed
+
+FROM mcr.microsoft.com/playwright/python:v1.40.0-jammy
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies for testing
+COPY requirements.testing.txt /app/
+RUN pip install --no-cache-dir -r requirements.testing.txt
+
+# Create screenshot directory
+RUN mkdir -p /tmp/screenshots && chmod 777 /tmp/screenshots
+
+# Copy test scripts (will be mounted as volume in production)
+COPY test_scripts /app/test_scripts
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python -c "import playwright; print('healthy')" || exit 1
+
+# Default command (overridden by container manager)
+CMD ["python", "--version"]

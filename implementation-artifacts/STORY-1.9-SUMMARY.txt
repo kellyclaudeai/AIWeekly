@@ -1,0 +1,179 @@
+================================================================================
+AI WEEKLY - STORY 1.9 COMPLETION SUMMARY
+================================================================================
+
+STORY: 1.9 - Priority Scoring Logic
+DEVELOPER: Amelia (BMAD Developer)
+STATUS: ✅ COMPLETE
+TIME: 1.5 hours (under 2-hour estimate)
+DATE: February 28, 2026
+
+================================================================================
+DELIVERABLES
+================================================================================
+
+✅ 1. Priority Scoring Module
+   Location: backend/scripts/priority_scoring.py (17 KB)
+   - calculate_priority_score() - Main scoring function
+   - update_tool_priorities() - Batch update for all pending tools
+   - Command-line interface with --dry-run and --verbose flags
+   - Comprehensive logging and error handling
+
+✅ 2. Unit Tests (30 tests, 100% pass rate)
+   Location: backend/tests/test_priority_scoring.py (15 KB)
+   - Reddit upvotes extraction (4 tests)
+   - Twitter engagement extraction (5 tests)
+   - Category diversity bonus (3 tests)
+   - Manual submission bonus (3 tests)
+   - Time-based priority (4 tests)
+   - Score calculation (6 tests)
+   - Category aggregation (2 tests)
+   - Integration scenarios (3 tests)
+   
+   Test Result: 30 passed in 0.03s ✅
+
+✅ 3. Integration Notes for Story 1.10
+   Location: implementation-artifacts/STORY-1.9-INTEGRATION-NOTES.md (7.5 KB)
+   - Batch update integration guide
+   - Command-line usage examples
+   - Database schema expectations
+   - Performance considerations
+
+✅ 4. Completion Report
+   Location: implementation-artifacts/STORY-1.9-COMPLETION.md (13 KB)
+   - Detailed acceptance criteria checklist
+   - Implementation highlights
+   - Testing results
+   - Handoff notes
+
+================================================================================
+SCORING FORMULA
+================================================================================
+
+score = (
+    (reddit_upvotes * 0.4) +           # 40% weight
+    (twitter_engagement * 0.3) +       # 30% weight (likes + retweets)
+    (category_diversity_bonus * 0.2) + # 20% weight (+10 for under-represented)
+    (manual_submission_flag * 0.1)     # 10% weight (+5 for manual submissions)
+)
+
+normalized_score = min(100, score / max_score_seen * 100)
+
+EDGE CASES HANDLED:
+- New tools (0 upvotes) → Falls back to time-based priority
+- Twitter tools without data → Defaults to median engagement (10)
+- Missing timestamps → Defaults to mid-priority (50)
+
+================================================================================
+ACCEPTANCE CRITERIA - ALL MET ✅
+================================================================================
+
+[✓] Python function calculate_priority_score(tool) created
+[✓] Scoring formula implemented with correct weights
+[✓] Reddit upvotes extraction from metadata.reddit_upvotes
+[✓] Twitter engagement calculation (likes + retweets)
+[✓] Category diversity bonus (+10 for under-represented categories)
+[✓] Manual submission bonus (+5 for manual_submission source)
+[✓] Score normalization to 0-100 scale
+[✓] Update priority field in database
+[✓] Function runs on all pending tools
+[✓] Unit tests: 30 test cases (exceeds 8 required) - 100% pass rate
+
+================================================================================
+INTEGRATION WITH STORY 1.10 (SCHEDULED DISCOVERY JOB)
+================================================================================
+
+RECOMMENDED APPROACH: Batch update after discovery runs
+
+from scripts.priority_scoring import update_tool_priorities
+
+def scheduled_discovery_job():
+    # 1. Run Reddit discovery
+    reddit_tools = extract_reddit_tools()
+    
+    # 2. Run Twitter discovery
+    twitter_tools = extract_twitter_tools()
+    
+    # 3. Update priorities for all pending tools
+    summary = update_tool_priorities(supabase, status_filter='pending')
+    
+    logger.info(f"Updated {summary['total_tools']} tools")
+
+COMMAND-LINE USAGE:
+  python backend/scripts/priority_scoring.py --status pending
+  python backend/scripts/priority_scoring.py --status pending --dry-run
+  python backend/scripts/priority_scoring.py --status pending --verbose
+
+================================================================================
+TESTING VERIFICATION
+================================================================================
+
+✅ Unit Tests:
+   cd backend
+   source venv/bin/activate
+   python -m pytest tests/test_priority_scoring.py -v
+   
+   Result: 30 passed in 0.03s
+
+✅ Command-Line Interface:
+   python scripts/priority_scoring.py --help
+   
+   Result: Help message displayed correctly
+
+✅ Module Import:
+   from scripts.priority_scoring import calculate_priority_score
+   
+   Result: No import errors
+
+================================================================================
+DEPENDENCIES INSTALLED
+================================================================================
+
+- pytest (9.0.2) - Unit testing
+- python-dotenv (1.2.1) - Environment variables
+- supabase (2.28.0) - Database client (with all dependencies)
+
+================================================================================
+FILES CREATED
+================================================================================
+
+1. backend/scripts/priority_scoring.py
+2. backend/tests/test_priority_scoring.py
+3. implementation-artifacts/STORY-1.9-INTEGRATION-NOTES.md
+4. implementation-artifacts/STORY-1.9-COMPLETION.md
+5. implementation-artifacts/STORY-1.9-SUMMARY.txt (this file)
+
+================================================================================
+PERFORMANCE METRICS
+================================================================================
+
+Development Time: 1.5 hours (25% under estimate)
+Code Size: 33 KB (module + tests)
+Test Coverage: 30 tests, 100% pass rate
+Execution Speed: ~0.03s for 30 tests, ~2-3s for 100 tools
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Story 1.10: Integrate priority_scoring into scheduled discovery job
+2. Test in production with real tools from Reddit/Twitter
+3. Monitor average priority scores over first week
+4. Adjust weights if needed based on testing outcomes
+
+================================================================================
+SIGN-OFF
+================================================================================
+
+Story 1.9 is COMPLETE and ready for integration with Story 1.10.
+
+All acceptance criteria met ✅
+All tests passing ✅
+Documentation complete ✅
+Ready for production ✅
+
+Developer: Amelia (BMAD Developer)
+Date: February 28, 2026
+Sprint: Sprint 1 (Epic 1 - Tool Discovery)
+
+================================================================================

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "mock-tool-1",
+    "name": "CodeWhisperer AI",
+    "url": "https://codewhisperer-ai.example.com",
+    "description": "AI-powered code completion and generation tool that integrates with popular IDEs",
+    "category": "code",
+    "pricing": {
+      "free_tier": true,
+      "free_features": "Basic code completion, 50 requests/month",
+      "paid_tier": "$15/month",
+      "paid_features": "Unlimited requests, advanced refactoring, team collaboration"
+    }
+  },
+  {
+    "id": "mock-tool-2",
+    "name": "ImageGen Pro",
+    "url": "https://imagegen-pro.example.com",
+    "description": "Text-to-image AI generator with multiple style presets and high-resolution output",
+    "category": "image",
+    "pricing": {
+      "free_tier": true,
+      "free_features": "10 images/day, standard resolution",
+      "paid_tier": "$29/month",
+      "paid_features": "Unlimited images, 4K resolution, commercial license, API access"
+    }
+  },
+  {
+    "id": "mock-tool-3",
+    "name": "DataMiner Analytics",
+    "url": "https://dataminer-analytics.example.com",
+    "description": "AI-driven data analysis platform that automatically detects patterns and generates insights",
+    "category": "data",
+    "pricing": {
+      "free_tier": false,
+      "paid_tier": "$49/month (Starter), $199/month (Pro)",
+      "paid_features": "Up to 10GB data (Starter), unlimited data (Pro), custom models, API integration"
+    }
+  },
+  {
+    "id": "mock-tool-4",
+    "name": "VoiceClone Studio",
+    "url": "https://voiceclone-studio.example.com",
+    "description": "Voice cloning and text-to-speech AI with natural-sounding voices in 50+ languages",
+    "category": "audio",
+    "pricing": {
+      "free_tier": true,
+      "free_features": "3 minutes audio/month, 10 voices",
+      "paid_tier": "$19/month",
+      "paid_features": "60 minutes/month, all voices, commercial rights, voice cloning"
+    }
+  },
+  {
+    "id": "mock-tool-5",
+    "name": "BrokenTool Demo",
+    "url": "https://broken-tool.example.com",
+    "description": "Experimental AI tool (currently in broken state for testing purposes)",
+    "category": "other",
+    "pricing": {
+      "free_tier": true,
+      "free_features": "All features free during beta",
+      "paid_tier": "TBA"
+    }
+  }
+]

@@ -1,0 +1,53 @@
+# AI Weekly - Backend API Dependencies
+# Story 1.6: Manual Submission Form - Backend API
+
+# Web Framework
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+python-multipart==0.0.9
+
+# Database
+supabase==2.3.4
+asyncpg==0.29.0
+
+# Validation
+pydantic==2.6.1
+pydantic[email]==2.6.1
+email-validator==2.1.0
+
+# Rate Limiting
+slowapi==0.1.9
+redis==5.0.1
+
+# HTTP Requests
+requests==2.31.0
+httpx==0.26.0
+
+# URL Parsing & Validation
+python-slugify==8.0.4
+
+# Deduplication (Story 1.7)
+rapidfuzz==3.6.1
+
+# Testing
+pytest==8.0.0
+pytest-asyncio==0.23.5
+httpx==0.26.0  # For testing async endpoints
+
+# Environment
+python-dotenv==1.0.1
+
+# Celery & Task Queue (Story 1.10, 2.10)
+celery==5.3.6
+redis==5.0.1
+flower==2.0.1  # Celery monitoring dashboard (Story 2.10)
+
+# URL slugification (for deduplication)
+python-slugify==8.0.4
+
+# Playwright (Story 2.3 - Browser Automation)
+playwright==1.40.0
+docker==7.0.0  # Story 2.1 - Container management
+
+# OpenAI (Story 2.4 - Rating Agent)
+openai==1.12.0

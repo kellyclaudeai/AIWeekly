@@ -1,0 +1,135 @@
+{
+  "categories": {
+    "code_generation": {
+      "keywords": [
+        "code",
+        "copilot",
+        "autocomplete",
+        "programming",
+        "ide",
+        "github copilot",
+        "replit",
+        "coding",
+        "developer",
+        "vscode",
+        "intellisense",
+        "syntax",
+        "completion"
+      ],
+      "domains": [
+        "github.com",
+        "replit.com",
+        "codepen.io",
+        "codesandbox.io"
+      ]
+    },
+    "image_video": {
+      "keywords": [
+        "image",
+        "video",
+        "generate",
+        "midjourney",
+        "stable diffusion",
+        "dalle",
+        "visual",
+        "art",
+        "graphics",
+        "render",
+        "animation",
+        "photo",
+        "picture",
+        "design"
+      ],
+      "domains": [
+        "huggingface.co",
+        "midjourney.com",
+        "stability.ai"
+      ]
+    },
+    "data_analysis": {
+      "keywords": [
+        "data",
+        "analysis",
+        "csv",
+        "excel",
+        "pandas",
+        "analytics",
+        "dashboard",
+        "visualization",
+        "insights",
+        "metrics",
+        "reporting",
+        "statistics",
+        "bi",
+        "business intelligence"
+      ],
+      "domains": [
+        "tableau.com",
+        "powerbi.com"
+      ]
+    },
+    "research": {
+      "keywords": [
+        "research",
+        "paper",
+        "arxiv",
+        "academic",
+        "scholar",
+        "literature",
+        "scientific",
+        "study",
+        "publication",
+        "journal",
+        "citation"
+      ],
+      "domains": [
+        "arxiv.org",
+        "scholar.google.com",
+        "researchgate.net",
+        "huggingface.co"
+      ]
+    },
+    "productivity": {
+      "keywords": [
+        "productivity",
+        "automation",
+        "workflow",
+        "task",
+        "calendar",
+        "email",
+        "scheduling",
+        "organization",
+        "notes",
+        "todo",
+        "project management",
+        "collaboration"
+      ],
+      "domains": [
+        "notion.so",
+        "airtable.com",
+        "monday.com",
+        "asana.com",
+        "trello.com"
+      ]
+    },
+    "chatbots": {
+      "keywords": [
+        "chat",
+        "bot",
+        "assistant",
+        "conversational",
+        "gpt",
+        "claude",
+        "chatbot",
+        "ai assistant",
+        "dialogue",
+        "conversation",
+        "virtual assistant"
+      ],
+      "domains": [
+        "openai.com",
+        "anthropic.com"
+      ]
+    }
+  }
+}
